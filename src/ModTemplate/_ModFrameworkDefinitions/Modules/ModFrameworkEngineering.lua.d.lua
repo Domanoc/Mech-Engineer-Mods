@@ -10,6 +10,15 @@ function Engineering.AddAllModdedMechs() end
 ---Add a component to engineering for every registered modded weapon.
 function Engineering.AddAllModdedWeapons() end
 
+---Add a component to engineering for every registered modded motor.
+function Engineering.AddAllModdedMotors() end
+
+---Add a component to engineering for every registered modded cabin.
+function Engineering.AddAllModdedCabins() end
+
+---Add a component to engineering for every registered modded reactor.
+function Engineering.AddAllModdedReactors() end
+
 ---Adds a component of type cabin to engineering.
 ---@param resourceNumber number The resource number of the cabin.
 function Engineering.AddCabin(resourceNumber) end

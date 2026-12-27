@@ -314,7 +314,7 @@ function Research.AddUnlock(resNumber, unlock)
 		table.insert(moddedResearch.UnlockedComponents, unlock)
 		return
 	end
-	
+
 	--if not we will check if the res number is valid
 	local obj_research_panel = Common.GetObjResearchPanel()
 	local ResearchIndexes = Types.ResearchIndexes

@@ -45,5 +45,7 @@ function create(q,v_modid)--one time script when save is loaded
 
 	--If we want to add a base solenoid we can use the Mod.Types.BaseSolenoids references to add the correct one
 	Mod.Engineering.AddSolenoid(baseSolenoids.BrownSolenoid)
+	Mod.Engineering.AddSolenoid(baseSolenoids.BrownSolenoid)
+	Mod.Engineering.AddSolenoid(baseSolenoids.BlueSolenoid)
 	Mod.Engineering.AddSolenoid(baseSolenoids.BlueSolenoid)
 end

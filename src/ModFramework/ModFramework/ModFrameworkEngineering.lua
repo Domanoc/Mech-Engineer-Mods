@@ -45,6 +45,39 @@ function Engineering.AddAllModdedWeapons()
 	end
 end
 
+---Add a component to engineering for every registered modded motor.
+function Engineering.AddAllModdedMotors()
+	local componentTypes = Types.ComponentTypes
+
+	for _, moddedComponent in ipairs(Storage.ModdedComponentList) do
+		if (moddedComponent.ComponentType == componentTypes.Motor) then
+			Engineering.AddMotor(moddedComponent.ResourceNumber)
+		end
+	end
+end
+
+---Add a component to engineering for every registered modded cabin.
+function Engineering.AddAllModdedCabins()
+	local componentTypes = Types.ComponentTypes
+
+	for _, moddedComponent in ipairs(Storage.ModdedComponentList) do
+		if (moddedComponent.ComponentType == componentTypes.Cabin) then
+			Engineering.AddCabin(moddedComponent.ResourceNumber)
+		end
+	end
+end
+
+---Add a component to engineering for every registered modded reactor.
+function Engineering.AddAllModdedReactors()
+	local componentTypes = Types.ComponentTypes
+
+	for _, moddedComponent in ipairs(Storage.ModdedComponentList) do
+		if (moddedComponent.ComponentType == componentTypes.Reactor) then
+			Engineering.AddReactor(moddedComponent.ResourceNumber)
+		end
+	end
+end
+
 ---Adds a component of type cabin to engineering.
 ---@param resourceNumber number The resource number of the cabin.
 function Engineering.AddCabin(resourceNumber)
@@ -210,7 +243,7 @@ function Engineering.AddInjector(resourceNumber)
 
 	--return new data
 	obj_content_injector.list_injector = list_injector
-	obj_content_injector.number_of_items = numberOfItems
+	obj_content_injector.number_of_items = itemIndex
 end
 
 ---Adds a component of type piston to engineering.
@@ -237,7 +270,7 @@ function Engineering.AddPiston(resourceNumber)
 
 	--return new data
 	obj_content_piston.list_piston = list_piston
-	obj_content_piston.number_of_items = numberOfItems
+	obj_content_piston.number_of_items = itemIndex
 end
 
 ---Adds a component of type kernel to engineering.
@@ -264,7 +297,7 @@ function Engineering.AddKernel(resourceNumber)
 
 	--return new data
 	obj_content_kernel.list_kernel = list_kernel
-	obj_content_kernel.number_of_items = numberOfItems
+	obj_content_kernel.number_of_items = itemIndex
 end
 
 ---Adds a component of type safety to engineering.
@@ -291,7 +324,7 @@ function Engineering.AddSafety(resourceNumber)
 
 	--return new data
 	obj_content_safety.list_safety = list_safety
-	obj_content_safety.number_of_items = numberOfItems
+	obj_content_safety.number_of_items = itemIndex
 end
 
 ---Adds a component of type magnet to engineering.
@@ -318,7 +351,7 @@ function Engineering.AddMagnet(resourceNumber)
 
 	--return new data
 	obj_content_magnet.list_magnet = list_magnet
-	obj_content_magnet.number_of_items = numberOfItems
+	obj_content_magnet.number_of_items = itemIndex
 end
 
 ---Adds a component of type solenoid to engineering.
@@ -345,7 +378,7 @@ function Engineering.AddSolenoid(resourceNumber)
 
 	--return new data
 	obj_content_solenoid.list_solenoid = list_solenoid
-	obj_content_solenoid.number_of_items = numberOfItems
+	obj_content_solenoid.number_of_items = itemIndex
 end
 
 ---Removes all existing cabins from engineering.
@@ -369,6 +402,14 @@ end
 ---Removes all existing mechs from engineering.
 function Engineering.RemoveMechs()
 	local obj_content_mechs = Common.GetObjContentMechs()
+
+	local list_mech = obj_content_mechs.list_mech
+	if list_mech ~= nil then
+		for _, mech in ipairs(list_mech) do
+			--Move the old items out of the list
+			mech.item_pos = -999
+		end
+	end
 
 	--return new data
 	obj_content_mechs.list_mech = {}

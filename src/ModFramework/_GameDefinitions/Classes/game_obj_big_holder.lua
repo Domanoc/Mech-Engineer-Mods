@@ -7,7 +7,7 @@
 ---@field activated boolean
 ---@field armor_layers number
 ---@field armor_lr table
----@field armor_lr_have table
+---@field armor_lr_have table contains the owned amount of armor in 2 sub tables
 ---@field armor_lr_have_copy table
 ---@field array_lua table
 ---@field camera_zoom number

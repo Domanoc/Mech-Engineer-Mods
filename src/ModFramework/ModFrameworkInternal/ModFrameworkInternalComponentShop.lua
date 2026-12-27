@@ -211,7 +211,7 @@ function Private.CalculateMaxAdditionalPage()
     local obj_component_shop = Common.GetObjComponentShop()
 
     local count = 0
-    local slotsPerPage = 24
+    local slotsPerPage = 18
     local cadence = 6
 
     for _, component in ipairs(obj_component_shop.comp_cabin) do

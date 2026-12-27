@@ -12,9 +12,21 @@ function Database.AddMech(mechData) end
 ---@param weaponData WeaponCreationData The dataset for adding a new weapon.
 function Database.AddWeapon(weaponData) end
 
+---Add a new motor to the games obj_database.
+---@param motorData MotorCreationData The dataset for adding a new motor.
+function Database.AddMotor(motorData) end
+
+---Add a new cabin to the games obj_database.
+---@param cabinData CabinCreationData The dataset for adding a new cabin.
+function Database.AddCabin(cabinData) end
+
 ---Add a new solenoid to the games obj_database.
 ---@param solenoidData SolenoidCreationData The dataset for adding a new solenoid.
 function Database.AddSolenoid(solenoidData) end
+
+---Add a new reactor to the games obj_database.
+---@param reactorData ReactorCreationData The dataset for adding a new reactor.
+function Database.AddReactor(reactorData) end
 
 ---Add a new pilot template to the games obj_database.
 ---@param pilotData PilotTemplateData The dataset for creating a new pilot template.

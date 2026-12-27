@@ -122,6 +122,12 @@ function Private.ProcessResearchUnlocks(completedResearch, unlockedComponents)
 			Private.ProcessWeaponUnlock(component, completedResearch.give_item)
 		elseif (component.ComponentType == Types.ComponentTypes.Solenoid) then
 			Private.ProcessSolenoidUnlock(component, completedResearch.give_item)
+		elseif (component.ComponentType == Types.ComponentTypes.Motor) then
+			Private.ProcessMotorUnlock(component, completedResearch.give_item)
+		elseif (component.ComponentType == Types.ComponentTypes.Cabin) then
+			Private.ProcessCabinUnlock(component, completedResearch.give_item)
+		elseif (component.ComponentType == Types.ComponentTypes.Reactor) then
+			Private.ProcessReactorUnlock(component, completedResearch.give_item)
 		end
 	end
 
@@ -165,6 +171,45 @@ function Private.ProcessSolenoidUnlock(component, giveItem)
 
 	if (giveItem == true and component.GiveFreeItem) then
 		Engineering.AddSolenoid(component.ResourceNumber)
+	end
+end
+
+---Processes the unlock for a motor type.
+---@param component ModdedComponent The motor component to process.
+---@param giveItem boolean True if a free item is given, false otherwise.
+function Private.ProcessMotorUnlock(component, giveItem)
+	if (component.ShopComponent ~= nil) then
+		component.ShopComponent.researched = true --activates the shop component
+	end
+
+	if (giveItem == true and component.GiveFreeItem) then
+		Engineering.AddMotor(component.ResourceNumber)
+	end
+end
+
+---Processes the unlock for a cabin type.
+---@param component ModdedComponent The cabin component to process.
+---@param giveItem boolean True if a free item is given, false otherwise.
+function Private.ProcessCabinUnlock(component, giveItem)
+	if (component.ShopComponent ~= nil) then
+		component.ShopComponent.researched = true --activates the shop component
+	end
+
+	if (giveItem == true and component.GiveFreeItem) then
+		Engineering.AddCabin(component.ResourceNumber)
+	end
+end
+
+---Processes the unlock for a reactor type.
+---@param component ModdedComponent The reactor component to process.
+---@param giveItem boolean True if a free item is given, false otherwise.
+function Private.ProcessReactorUnlock(component, giveItem)
+	if (component.ShopComponent ~= nil) then
+		component.ShopComponent.researched = true --activates the shop component
+	end
+
+	if (giveItem == true and component.GiveFreeItem) then
+		Engineering.AddReactor(component.ResourceNumber)
 	end
 end
 

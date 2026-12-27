@@ -50,4 +50,6 @@ function create(q,v_modid)--one time script when save is loaded
 	Mod.Engineering.AddReactor(baseReactors.Fission)
 	Mod.Engineering.AddReactor(baseReactors.Fusion)
 	Mod.Engineering.AddReactor(baseReactors.Fusion)
+
+	Mod.Engineering.AddAllModdedReactors()
 end

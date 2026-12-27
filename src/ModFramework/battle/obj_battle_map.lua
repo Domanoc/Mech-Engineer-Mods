@@ -62,6 +62,7 @@ end
 function battle_going_start(q)
 	Internal.Battle.SetWeaponRange(q)
 	Internal.Battle.SetWeaponHoming(q)
+	Internal.Battle.SetWeaponAuxBuff(q)
 end
 
 ---Triggers every unpaused frame of the battle

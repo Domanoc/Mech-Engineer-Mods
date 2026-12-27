@@ -27,6 +27,9 @@
 
         "**/Direct Control/_ModFrameworkDefinitions": true,
         "**/Direct Control/_GameDefinitions": true,
+
+        "**/Lunar Heavy Industries/_ModFrameworkDefinitions": true,
+        "**/Lunar Heavy Industries/_GameDefinitions": true,
     },
     "search.exclude": {
         "**/ModFramework/_lunajson": true,
@@ -42,6 +45,9 @@
 
         "**/Direct Control/_ModFrameworkDefinitions": true,
         "**/Direct Control/_GameDefinitions": true,
+
+        "**/Lunar Heavy Industries/_ModFrameworkDefinitions": true,
+        "**/Lunar Heavy Industries/_GameDefinitions": true,
     },
     "git.addAICoAuthor": "off",
     "cSpell.words": [
@@ -96,6 +102,7 @@
         "xorig",
         "xscale",
         "yorig",
-        "yscale"
+        "yscale",
+        "coolent"
     ]
 }

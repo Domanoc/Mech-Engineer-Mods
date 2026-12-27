@@ -78,6 +78,7 @@ function Production.FixContentWeaponList()
 	local obj_content_weapons = Common.GetObjContentWeapons()
 
 	--Copy the array to the working set
+	---@type table<game_obj_weapon_item>
 	local list_weapon = obj_content_weapons.list_weapon
 	local newListWep = {}
 
@@ -238,6 +239,12 @@ function Production.AddModdedComponents()
 				Private.AddWeapon(component)
 			elseif (component.ComponentType == Types.ComponentTypes.Solenoid) then
 				Private.AddSolenoid(component)
+			elseif (component.ComponentType == Types.ComponentTypes.Motor) then
+				Private.AddMotor(component)
+			elseif (component.ComponentType == Types.ComponentTypes.Cabin) then
+				Private.AddCabin(component)
+			elseif (component.ComponentType == Types.ComponentTypes.Reactor) then
+				Private.AddReactor(component)
 			elseif (component.ComponentType >= 1000 and
 					component.ComponentType < Storage.NextCustomComponentType) then
 				Private.AddCustomComponent(component)
@@ -433,7 +440,7 @@ function Private.AddMech(component)
 end
 
 ---Adds a component of type weapon to the production tab.
----@param component ModdedComponent The modded mech component that gets added to the production tab.
+---@param component ModdedComponent The modded weapon component that gets added to the production tab.
 function Private.AddWeapon(component)
 	local obj_component_shop = Common.GetObjComponentShop()
 
@@ -457,7 +464,7 @@ function Private.AddWeapon(component)
 end
 
 ---Adds a component of type solenoid to the production tab.
----@param component ModdedComponent The modded mech component that gets added to the production tab.
+---@param component ModdedComponent The modded solenoid component that gets added to the production tab.
 function Private.AddSolenoid(component)
 	local obj_component_shop = Common.GetObjComponentShop()
 
@@ -478,6 +485,78 @@ function Private.AddSolenoid(component)
 
 	--send array back
 	obj_component_shop.comp_solenoid = comp_solenoid
+end
+
+---Adds a component of type motor to the production tab.
+---@param component ModdedComponent The modded motor component that gets added to the production tab.
+function Private.AddMotor(component)
+	local obj_component_shop = Common.GetObjComponentShop()
+
+	--Copy the array to the working set
+	local comp_motor = obj_component_shop.comp_motor
+
+	local arraySize = #comp_motor
+	local componentIndex = arraySize + 1
+	local addedMotorComponent = Private.AddComponentInstance()
+	addedMotorComponent.comp_type = Types.ComponentTypes.Motor
+	addedMotorComponent.comp_data_type = component.ResourceNumber
+	addedMotorComponent.size = component.ComponentSize
+	addedMotorComponent.researched = component.IsResearched
+	comp_motor[componentIndex] = addedMotorComponent
+
+	--Add the newly modded shop component to the parent component. So we can find the reference later.
+	component.ShopComponent = addedMotorComponent
+
+	--send array back
+	obj_component_shop.comp_motor = comp_motor
+end
+
+---Adds a component of type cabin to the production tab.
+---@param component ModdedComponent The modded cabin component that gets added to the production tab.
+function Private.AddCabin(component)
+	local obj_component_shop = Common.GetObjComponentShop()
+
+	--Copy the array to the working set
+	local comp_cabin = obj_component_shop.comp_cabin
+
+	local arraySize = #comp_cabin
+	local componentIndex = arraySize + 1
+	local addedCabinComponent = Private.AddComponentInstance()
+	addedCabinComponent.comp_type = Types.ComponentTypes.Cabin
+	addedCabinComponent.comp_data_type = component.ResourceNumber
+	addedCabinComponent.size = component.ComponentSize
+	addedCabinComponent.researched = component.IsResearched
+	comp_cabin[componentIndex] = addedCabinComponent
+
+	--Add the newly modded shop component to the parent component. So we can find the reference later.
+	component.ShopComponent = addedCabinComponent
+
+	--send array back
+	obj_component_shop.comp_cabin = comp_cabin
+end
+
+---Adds a component of type reactor to the production tab.
+---@param component ModdedComponent The modded reactor component that gets added to the production tab.
+function Private.AddReactor(component)
+	local obj_component_shop = Common.GetObjComponentShop()
+
+	--Copy the array to the working set
+	local comp_reactor = obj_component_shop.comp_reactor
+
+	local arraySize = #comp_reactor
+	local componentIndex = arraySize + 1
+	local addedReactorComponent = Private.AddComponentInstance()
+	addedReactorComponent.comp_type = Types.ComponentTypes.Reactor
+	addedReactorComponent.comp_data_type = component.ResourceNumber
+	addedReactorComponent.size = component.ComponentSize
+	addedReactorComponent.researched = component.IsResearched
+	comp_reactor[componentIndex] = addedReactorComponent
+
+	--Add the newly modded shop component to the parent component. So we can find the reference later.
+	component.ShopComponent = addedReactorComponent
+
+	--send array back
+	obj_component_shop.comp_reactor = comp_reactor
 end
 
 ---Adds a component of type custom to the production tab.

@@ -1,0 +1,16 @@
+---@class CabinCreationData Dataset for adding a new cabin to the obj database.
+---@field ReferenceName string The reference name of the cabin, used to find its references.
+---@field ComponentSize ComponentSize The size of the component when constructing it.
+---@field IsResearched boolean True if the component is researched from the start of the game, false otherwise.
+---@field CanBeConstructed boolean True if it can be constructed in the component shop, false otherwise.
+---@field GiveFreeItem boolean True if a free copy is created when triggered as an unlock, false otherwise.
+---@field PriceMetallite number The amount of metallite needed to produce this cabin.
+---@field PriceBjorn number The amount of bjorn needed to produce this cabin.
+---@field PriceMunilon number The amount of munilon needed to produce this cabin.
+---@field PriceSkalaknit number The amount of skalaknit needed to produce this cabin.
+---@field PriceStaff number The amount of staff needed to produce this cabin.
+---@field ProductionDays number The amount of days it takes to produce this cabin.
+---@field Weight number The weight of the cabin.
+---@field Safety number The safety of the cabin.
+---@field Control number The control of the cabin.
+---@field SpritePathProduction string The filepath for the cabin's production sprite. Used on the production tab. (expected 16x30 pixels)

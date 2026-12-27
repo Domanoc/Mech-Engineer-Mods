@@ -1,0 +1,17 @@
+---@class MotorCreationData Dataset for adding a new motor to the obj database.
+---@field ReferenceName string The reference name of the motor, used to find its references.
+---@field ComponentSize ComponentSize The size of the component when constructing it.
+---@field IsResearched boolean True if the component is researched from the start of the game, false otherwise.
+---@field CanBeConstructed boolean True if it can be constructed in the component shop, false otherwise.
+---@field GiveFreeItem boolean True if a free copy is created when triggered as an unlock, false otherwise.
+---@field PriceMetallite number The amount of metallite needed to produce this motor.
+---@field PriceBjorn number The amount of bjorn needed to produce this motor.
+---@field PriceMunilon number The amount of munilon needed to produce this motor.
+---@field PriceSkalaknit number The amount of skalaknit needed to produce this motor.
+---@field PriceStaff number The amount of staff needed to produce this motor.
+---@field ProductionDays number The amount of days it takes to produce this motor.
+---@field EnergyCost number The amount of energy is needed to run this motor.
+---@field Power number The amount of carry weight this motor adds.
+---@field Weight number The base weight of the motor.
+---@field Speed number The base speed of the motor.
+---@field SpritePathProduction string The filepath for the motor's production sprite. Used on the production tab. (expected 28x17 pixels)

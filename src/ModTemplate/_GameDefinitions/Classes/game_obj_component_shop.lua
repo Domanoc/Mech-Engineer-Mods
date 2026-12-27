@@ -28,6 +28,7 @@
 ---@field comp_solenoid game_obj_component[] --Array containing the shop components for solenoids.
 ---@field comp_wep game_obj_component[] --Array containing the shop components for weapons.
 ---@field CustomComponents game_obj_component[]? --A Framework added array containing the shop components for custom components.
+---@field comp_robot_pilot nil|game_obj_component --A modded field used by the robot pilot mod.
 ---@field cur_item game_obj_component|0
 ---@field cur_item_type number
 ---@field days_left number

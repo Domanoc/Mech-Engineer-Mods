@@ -16,6 +16,9 @@ function submenu_elec(q,buf_mech)	--when menu is open. buf_mech=mech's id
 	--if mech have a reactor
 end
 
+---Runs every frame when the defence menu is open
+---@param q game_obj_small_holder
+---@param buf_mech any
 function submenu_defence(q,buf_mech)	--when menu is open. buf_mech=mech's id
 end
 

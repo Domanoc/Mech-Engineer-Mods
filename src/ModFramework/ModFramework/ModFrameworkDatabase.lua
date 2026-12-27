@@ -229,13 +229,142 @@ function Database.AddWeapon(weaponData)
 		WeaponData = {
 			Description = Common.GetLocalizedString("WeaponDescription", weaponData.ReferenceName, weaponData.Description),
 			BlueLength = weaponData.BlueLength,
-			HomingPower = weaponData.HomingPower
+			HomingPower = weaponData.HomingPower,
+			AdditionalProjectiles = weaponData.AdditionalProjectiles,
+			ProjectileLifetime = weaponData.ProjectileLifetime
 		},
 	}
 	table.insert(Storage.ModdedComponentList, moddedComponent)
 
 	--return new data
 	obj_database.weapon_stat = weapon_stat
+end
+
+---Add a new motor to the games obj_database.
+---@param motorData MotorCreationData The dataset for adding a new motor.
+function Database.AddMotor(motorData)
+	local component = Common.GetModdedComponent(motorData.ReferenceName, Types.ComponentTypes.Motor)
+	if (component ~= nil) then
+		local newName = string.sub(motorData.ReferenceName.."_"..tostring(irandom_range(1000, 10000000)), 1, -3)
+		local message = "Trying to add a new component, but the reference name was already used.\n\n"
+		message = message.."Please provide a reference name that is unique, consider adding a prefix or suffix referencing your mod to prevent other mods from using the same name.\n\n"
+		message = message.."Debug info:\nName given: "..motorData.ReferenceName.."\nGenerated name: "..newName
+		Common.ShowError(message)
+		motorData.ReferenceName = newName
+	end
+
+	local obj_database = Common.GetObjDatabase()
+
+	--Copy the array to the working set
+	local motor_stat = obj_database.motor_stat
+	local motorIndex = #motor_stat + 1
+	local motor = ds_map_create()
+
+	--ENGINEERING PRICE
+	ds_map_add(motor, "price_metallite",	motorData.PriceMetallite)
+	ds_map_add(motor, "price_bjorn",		motorData.PriceBjorn)
+	ds_map_add(motor, "price_munilon",		motorData.PriceMunilon)
+	ds_map_add(motor, "price_skalaknit",	motorData.PriceSkalaknit)
+	ds_map_add(motor, "price_staff",		motorData.PriceStaff)
+	ds_map_add(motor, "days",				motorData.ProductionDays)
+
+	--STATS
+	ds_map_add(motor, "hp",					1000)	--a default value the game doesn't seem to use.
+	ds_map_add(motor, "type",				1) 		--doesn't seem to do anything
+	ds_map_add(motor, "energy",				motorData.EnergyCost)
+	ds_map_add(motor, "power",				motorData.Power)
+	ds_map_add(motor, "speed",				motorData.Speed)
+	ds_map_add(motor, "weight",				motorData.Weight)
+
+	--SPRITES
+	--small sprite
+	local spriteIndex = Common.AddSprite(motorData.SpritePathProduction, 1, false, false, 0, 0) --(expected 28x17 pixels)
+
+	ds_map_add(motor, "sprite", spriteIndex)
+
+	--Add the map the the list
+	motor_stat[motorIndex] = motor
+
+	--Add the newly modded item to the component list. So we can find the reference later.
+	---@type ModdedComponent
+	local moddedComponent = {
+		ReferenceName = motorData.ReferenceName,
+		ComponentType = Types.ComponentTypes.Motor,
+		ComponentSize = motorData.ComponentSize,
+		DatabaseIndex = motorIndex,
+		ResourceNumber = motorIndex - 1,
+		IsResearched = motorData.IsResearched,
+		CanBeConstructed = motorData.CanBeConstructed,
+		GiveFreeItem = motorData.GiveFreeItem,
+		SpriteIndex = spriteIndex,
+	}
+	table.insert(Storage.ModdedComponentList, moddedComponent)
+
+	--return new data
+	obj_database.motor_stat = motor_stat
+end
+
+---Add a new cabin to the games obj_database.
+---@param cabinData CabinCreationData The dataset for adding a new cabin.
+function Database.AddCabin(cabinData)
+	local component = Common.GetModdedComponent(cabinData.ReferenceName, Types.ComponentTypes.Cabin)
+	if (component ~= nil) then
+		local newName = string.sub(cabinData.ReferenceName.."_"..tostring(irandom_range(1000, 10000000)), 1, -3)
+		local message = "Trying to add a new component, but the reference name was already used.\n\n"
+		message = message.."Please provide a reference name that is unique, consider adding a prefix or suffix referencing your mod to prevent other mods from using the same name.\n\n"
+		message = message.."Debug info:\nName given: "..cabinData.ReferenceName.."\nGenerated name: "..newName
+		Common.ShowError(message)
+		cabinData.ReferenceName = newName
+	end
+
+	local obj_database = Common.GetObjDatabase()
+
+	--Copy the array to the working set
+	local cabin_stat = obj_database.cabin_stat
+	local cabinIndex = #cabin_stat + 1
+	local cabin = ds_map_create()
+
+	--ENGINEERING PRICE
+	ds_map_add(cabin, "price_metallite",	cabinData.PriceMetallite)
+	ds_map_add(cabin, "price_bjorn",		cabinData.PriceBjorn)
+	ds_map_add(cabin, "price_munilon",		cabinData.PriceMunilon)
+	ds_map_add(cabin, "price_skalaknit",	cabinData.PriceSkalaknit)
+	ds_map_add(cabin, "price_staff",		cabinData.PriceStaff)
+	ds_map_add(cabin, "days",				cabinData.ProductionDays)
+
+	--STATS
+	ds_map_add(cabin, "hp",					1000)	--a default value the game doesn't seem to use.
+	ds_map_add(cabin, "type",				1) 		--doesn't seem to do anything
+	ds_map_add(cabin, "weight",				cabinData.Weight)
+	ds_map_add(cabin, "control",			cabinData.Control)
+	ds_map_add(cabin, "safety",				cabinData.Safety)
+
+	--SPRITES
+	--small sprite
+	local spriteIndex = Common.AddSprite(cabinData.SpritePathProduction, 1, false, false, 0, 0) --(expected 16x30 pixels)
+
+	ds_map_add(cabin, "sprite", spriteIndex)
+
+	--Add the map the the list
+	cabin_stat[cabinIndex] = cabin
+
+	--Add the newly modded item to the component list. So we can find the reference later.
+	---@type ModdedComponent
+	local moddedComponent = {
+		ReferenceName = cabinData.ReferenceName,
+		ComponentType = Types.ComponentTypes.Cabin,
+		ComponentSize = cabinData.ComponentSize,
+		DatabaseIndex = cabinIndex,
+		ResourceNumber = cabinIndex - 1,
+		IsResearched = cabinData.IsResearched,
+		CanBeConstructed = cabinData.CanBeConstructed,
+		GiveFreeItem = cabinData.GiveFreeItem,
+		SpriteIndex = spriteIndex,
+	}
+	table.insert(Storage.ModdedComponentList, moddedComponent)
+
+	--return new data
+	obj_database.cabin_stat = cabin_stat
 end
 
 ---Add a new solenoid to the games obj_database.
@@ -296,6 +425,134 @@ function Database.AddSolenoid(solenoidData)
 
 	--return new data
 	obj_database.solenoid_stat = solenoid_stat
+end
+
+---Add a new reactor to the games obj_database.
+---@param reactorData ReactorCreationData The dataset for adding a new reactor.
+function Database.AddReactor(reactorData)
+	local component = Common.GetModdedComponent(reactorData.ReferenceName, Types.ComponentTypes.Reactor)
+	if (component ~= nil) then
+		local newName = string.sub(reactorData.ReferenceName.."_"..tostring(irandom_range(1000, 10000000)), 1, -3)
+		local message = "Trying to add a new component, but the reference name was already used.\n\n"
+		message = message.."Please provide a reference name that is unique, consider adding a prefix or suffix referencing your mod to prevent other mods from using the same name.\n\n"
+		message = message.."Debug info:\nName given: "..reactorData.ReferenceName.."\nGenerated name: "..newName
+		Common.ShowError(message)
+		reactorData.ReferenceName = newName
+	end
+	local obj_database = Common.GetObjDatabase()
+
+	--Copy the array to the working set
+	local reactor_stat = obj_database.reactor_stat
+	local reactorIndex = #reactor_stat + 1
+	local reactor = ds_map_create()
+
+	--ENGINEERING PRICE
+	ds_map_add(reactor, "price_metallite",	reactorData.PriceMetallite)
+	ds_map_add(reactor, "price_bjorn",		reactorData.PriceBjorn)
+	ds_map_add(reactor, "price_munilon",	reactorData.PriceMunilon)
+	ds_map_add(reactor, "price_skalaknit",	reactorData.PriceSkalaknit)
+	ds_map_add(reactor, "price_staff",		reactorData.PriceStaff)
+	ds_map_add(reactor, "days",				reactorData.ProductionDays)
+
+	--STATS
+	ds_map_add(reactor, "hp",				1000)	--doesn't seem to do anything
+	ds_map_add(reactor, "type",				reactorData.Type)
+	ds_map_add(reactor, "coolent_power",	reactorData.CoolantPower)
+	ds_map_add(reactor, "max_heat",			reactorData.MaxHeat)
+	ds_map_add(reactor, "work_heat",		reactorData.WorkHeat)
+	ds_map_add(reactor, "output",			reactorData.EnergyOutput)
+	ds_map_add(reactor, "weight",			reactorData.Weight)
+
+	Private.AddReactorCells(reactor, reactorData.Type)
+
+	--SPRITE
+	local spriteIndex = Common.AddSprite(reactorData.SpritePathProduction, 1, false, false, 0, 0) --(expected 28x29 pixels)
+	ds_map_add(reactor, "sprite", spriteIndex)
+
+	ds_map_add(reactor, "sprite_big", Common.AddSprite(reactorData.SpritePathOpen, 1, false, false, 199, 398)) --(expected 398x398 pixels)
+	ds_map_add(reactor, "sprite_big_start", Common.AddSprite(reactorData.SpritePathStartup, reactorData.SpriteStartupFrames, false, false, 199, 398)) --(expected 398x398 pixels)
+	ds_map_add(reactor, "sprite_big_stop", Common.AddSprite(reactorData.SpritePathStop, reactorData.SpriteStopFrames, false, false, 199, 398)) --(expected 398x398 pixels)
+	ds_map_add(reactor, "sprite_big_work", Common.AddSprite(reactorData.SpritePathRunning, reactorData.SpriteRunningFrames, false, false, 199, 398)) --(expected 398x398 pixels)
+
+	--Add the map the the list
+	reactor_stat[reactorIndex] = reactor
+
+	--Add the newly modded item to the component list. So we can find the reference later.
+	---@type ModdedComponent
+	local moddedComponent = {
+		ReferenceName = reactorData.ReferenceName,
+		ComponentType = Types.ComponentTypes.Reactor,
+		ComponentSize = reactorData.ComponentSize,
+		DatabaseIndex = reactorIndex,
+		ResourceNumber = reactorIndex - 1,
+		IsResearched = reactorData.IsResearched,
+		CanBeConstructed = reactorData.CanBeConstructed,
+		GiveFreeItem = reactorData.GiveFreeItem,
+		SpriteIndex = 124,
+	}
+	table.insert(Storage.ModdedComponentList, moddedComponent)
+
+	--return new data
+	obj_database.reactor_stat = reactor_stat
+end
+
+---Adds the cells to the ds_map for the reactor for the given type.
+---@param reactor ds_map The reference to the ds_map of the reactor.
+---@param type ReactorType The type of reactor.
+function Private.AddReactorCells(reactor, type)
+	if type == 1 then --ICE
+		Private.AddReactorCell(reactor, 1, { X = -15, Y = 20, ModuleType = 6})
+		Private.AddReactorCell(reactor, 2, { X = -17, Y = 27, ModuleType = 7})
+		Private.AddReactorCell(reactor, 3, { X =  15, Y = 25, ModuleType = 8})
+		Private.AddReactorCell(reactor, 4, { X =  23, Y = 25, ModuleType = 8})
+		Private.AddReactorCell(reactor, 5, { X =  15, Y = 19, ModuleType = 8})
+		Private.AddReactorCell(reactor, 6, { X =  23, Y = 19, ModuleType = 8})
+		Private.AddReactorCell(reactor, 7, { X =  15, Y = 13, ModuleType = 8})
+		Private.AddReactorCell(reactor, 8, { X =  23, Y = 13, ModuleType = 8})
+		ds_map_add(reactor, "number_of_cells", 8)
+	elseif type == 2 then --FISSION
+		Private.AddReactorCell(reactor,  1, { X =  15, Y = 29, ModuleType = 9})
+		Private.AddReactorCell(reactor,  2, { X =  23, Y = 29, ModuleType = 9})
+		Private.AddReactorCell(reactor,  3, { X =  15, Y = 23, ModuleType = 9})
+		Private.AddReactorCell(reactor,  4, { X =  23, Y = 23, ModuleType = 9})
+		Private.AddReactorCell(reactor,  5, { X =  15, Y = 17, ModuleType = 9})
+		Private.AddReactorCell(reactor,  6, { X =  23, Y = 17, ModuleType = 9})
+		Private.AddReactorCell(reactor,  7, { X = -15, Y = 39, ModuleType = 10})
+		Private.AddReactorCell(reactor,  8, { X = -23, Y = 39, ModuleType = 10})
+		Private.AddReactorCell(reactor,  9, { X = -15, Y = 31, ModuleType = 10})
+		Private.AddReactorCell(reactor, 10, { X = -23, Y = 31, ModuleType = 10})
+		Private.AddReactorCell(reactor, 11, { X = -15, Y = 23, ModuleType = 10})
+		Private.AddReactorCell(reactor, 12, { X = -23, Y = 23, ModuleType = 10})
+		Private.AddReactorCell(reactor, 13, { X = -15, Y = 15, ModuleType = 10})
+		Private.AddReactorCell(reactor, 14, { X = -23, Y = 15, ModuleType = 10})
+		Private.AddReactorCell(reactor, 15, { X = -18, Y =  8, ModuleType = 11})
+		ds_map_add(reactor, "number_of_cells", 15)
+	else --FUSION
+		Private.AddReactorCell(reactor,  1, { X =  22, Y = 37, ModuleType = 12})
+		Private.AddReactorCell(reactor,  2, { X =  22, Y = 31, ModuleType = 12})
+		Private.AddReactorCell(reactor,  3, { X =  22, Y = 25, ModuleType = 12})
+		Private.AddReactorCell(reactor,  4, { X =  22, Y = 19, ModuleType = 12})
+		Private.AddReactorCell(reactor,  5, { X =  22, Y = 13, ModuleType = 12})
+		Private.AddReactorCell(reactor,  6, { X =  22, Y =  7, ModuleType = 12})
+		Private.AddReactorCell(reactor,  7, { X =  -3, Y =  7, ModuleType = 13})
+		Private.AddReactorCell(reactor,  8, { X = -23, Y = 37, ModuleType = 14})
+		Private.AddReactorCell(reactor,  9, { X = -23, Y = 31, ModuleType = 14})
+		Private.AddReactorCell(reactor, 10, { X = -23, Y = 25, ModuleType = 14})
+		Private.AddReactorCell(reactor, 11, { X = -23, Y = 19, ModuleType = 14})
+		Private.AddReactorCell(reactor, 12, { X = -23, Y = 13, ModuleType = 14})
+		Private.AddReactorCell(reactor, 13, { X = -23, Y =  7, ModuleType = 14})
+		ds_map_add(reactor, "number_of_cells", 13)
+	end
+end
+
+---Adds a new cell to the ds_map for the reactor.
+---@param reactor ds_map The reference to the ds_map of the reactor.
+---@param cell_num number The number of the newly added cell.
+---@param cell ReactorCell The data for the cell.
+function Private.AddReactorCell(reactor, cell_num, cell)
+	ds_map_add(reactor, "cell_"..cell_num, 		cell.ModuleType)
+	ds_map_add(reactor, "cell_x_"..cell_num, 	cell.X)
+	ds_map_add(reactor, "cell_y_"..cell_num, 	cell.Y)
 end
 
 ---Add a new pilot template to the games obj_database.

@@ -146,6 +146,42 @@ local WeaponIndicator = {
 }
 Types.WeaponIndicator = WeaponIndicator
 
+---Weapon aux type identifiers
+---@class WeaponAuxTypes
+local WeaponAuxTypes = {
+	Base = 0,
+	Critical = 1,
+	Shards = 2,
+	Fire = 3,
+	Slow = 4,
+	Shots = 5,
+	Rocket = 6,
+	Acceleration = 7
+}
+Types.WeaponAuxTypes = WeaponAuxTypes
+
+---Weapon aux type stats
+---@class WeaponAuxStat
+---@field Base WeaponSpecialStat
+---@field Critical WeaponSpecialStat
+---@field Shards WeaponSpecialStat
+---@field Fire WeaponSpecialStat
+---@field Slow WeaponSpecialStat
+---@field Shots WeaponSpecialStat
+---@field Rocket WeaponSpecialStat
+---@field Acceleration WeaponSpecialStat
+local WeaponAuxStats = {
+	Base = { AccuracyBuff = 1, DamageBuff = 1, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 1, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 1, WeightBuff = 1},
+	Critical = { AccuracyBuff = 1, DamageBuff = 2, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 0.5, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 1, WeightBuff = 1.1},
+	Shards = { AccuracyBuff = 1, DamageBuff = 0.75, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 1, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 0.7, WeightBuff = 1.2},
+	Fire = { AccuracyBuff = 1, DamageBuff = 1, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 0.5, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 1.3, WeightBuff = 1},
+	Slow = { AccuracyBuff = 1, DamageBuff = 0.8, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 0.8, ProjectilesBuff = 1, SlowBuff = 6, SpecialBuff = 1, WeightBuff = 1.1},
+	Shots = { AccuracyBuff = 1.3, DamageBuff = 1, EnergyBuff = 1, FireRateBuff = 0.2, LifeBuff = 1, PenetrationBuff = 1, ProjectilesBuff = 6, SlowBuff = 0.11, SpecialBuff = 1, WeightBuff = 1.1},
+	Rocket = { AccuracyBuff = 1, DamageBuff = 1, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 2, PenetrationBuff = 2, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 2, WeightBuff = 1.3},
+	Acceleration = { AccuracyBuff = 1, DamageBuff = 1, EnergyBuff = 2, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 1, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 3, WeightBuff = 1.2},
+}
+Types.WeaponAuxStats = WeaponAuxStats
+
 ------------------------------------------------------------------------------
 --- REACTOR TYPES ------------------------------------------------------------
 ------------------------------------------------------------------------------

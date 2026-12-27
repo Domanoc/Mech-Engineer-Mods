@@ -52,6 +52,15 @@ MirrorFolder -SourceFolder $DirectControlSource -DestinationFolder $DirectContro
 MirrorFolder -SourceFolder $DirectControlSource -DestinationFolder $DirectControlDestination2
 
 
+# Direct Control Source
+$LunarSource = "D:\Mod Projects\Mech Engineer Mods\src\Lunar Heavy Industries"
+##$LunarDestination = "D:\Steam\steamapps\workshop\content\1428520\3722622126"
+$LunarDestination2 = "C:\Users\mail\AppData\Local\Mech_Engineer\mods\Lunar Heavy Industries"
+
+##MirrorFolder -SourceFolder $LunarSource -DestinationFolder $LunarDestination
+MirrorFolder -SourceFolder $LunarSource -DestinationFolder $LunarDestination2
+
+
 # DebuggerCheat Source
 $DirectControlSource = "D:\Mod Projects\Mech Engineer Mods\src\DebuggerCheat"
 $DirectControlDestination = "C:\Users\mail\AppData\Local\Mech_Engineer\mods\DebuggerCheat"

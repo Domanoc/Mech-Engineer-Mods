@@ -1,0 +1,5 @@
+thumbnail.jpg
+Weapons
+Reactors
+Modules
+Textures

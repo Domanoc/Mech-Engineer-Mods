@@ -23,14 +23,30 @@
 ---@field SpritePathBig string The filepath for the weapon's big sprite. Used on the engineering tab. (expected 796x134 pixels, 2 frames)
 ---@field BlueLength number The range of a energy weapon, default is 750. Not used for non energy weapons.
 ---@field HomingPower number? The power that the bullets have to track the target.
+---@field AdditionalProjectiles number? The amount of additional projectiles per shot.
+---@field ProjectileLifetime number? A percentage amount that changes the projectiles lifetime. (IE: 0.5 for halve, 2 for double)
 ---@field Description LocalizedString The description text for a weapon. Used when the weapon is added to the main slot in engineering.
 
 ---@class ModdedComponentWeaponData Dataset containing weapon info.
 ---@field Description string The description text for the weapon component.
 ---@field BlueLength number The range of a blue weapon for a weapon component, zero otherwise.
 ---@field HomingPower number? The power that the bullets have to track the target.
+---@field AdditionalProjectiles number? The amount of additional projectiles per shot.
+---@field ProjectileLifetime number? A percentage amount that changes the projectiles lifetime. (IE: 0.5 for halve, 2 for double)
 
 ---@class WeaponIndicatorLocation Dataset containing the information to display a weapon indicator sprite.
 ---@field X number the x position.
 ---@field Y number the y position.
 ---@field SubImageIndex 0|1|2|3 the sub image that needs to be shown.
+
+---@class WeaponSpecialStat Dataset containing the aux buff stats
+---@field AccuracyBuff number The accuracy change for the weapon buff.
+---@field SlowBuff number The slow change for the weapon buff.
+---@field DamageBuff number The damage change for the weapon buff.
+---@field EnergyBuff number The energy change for the weapon buff.
+---@field LifeBuff number The lifetime change for the weapon buff.
+---@field ProjectilesBuff number The projectile amount change for the weapon buff.
+---@field PenetrationBuff number The penetration change for the weapon buff.
+---@field FireRateBuff number The fire rate change for the weapon buff.
+---@field SpecialBuff number The projectile speed change for the weapon buff.
+---@field WeightBuff number The weight change for the weapon buff.

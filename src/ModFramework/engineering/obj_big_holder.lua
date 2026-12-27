@@ -33,6 +33,7 @@ function draw_mechs(q,cur_item)
 		if (weapon ~= -4) then --Filter nil values
 			Internal.Engineering.SetWeaponRange(weapon)
 			Internal.Engineering.SetWeaponHoming(weapon)
+			Internal.Engineering.SetWeaponAuxBuff(weapon)
 		end
 	end
 
@@ -51,4 +52,5 @@ end
 function draw_weapons(q,cur_item)
 	Internal.Engineering.SetWeaponRange(cur_item)
 	Internal.Engineering.SetWeaponHoming(cur_item)
+	Internal.Engineering.SetWeaponAuxBuff(cur_item)
 end

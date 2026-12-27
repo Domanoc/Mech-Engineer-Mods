@@ -56,4 +56,6 @@ function create(q,v_modid)
 	Mod.Engineering.AddCabin(baseCabins.Cabin_4)
 	Mod.Engineering.AddCabin(baseCabins.Cabin_5)
 	Mod.Engineering.AddCabin(baseCabins.Cabin_5)
+
+	Mod.Engineering.AddAllModdedCabins()
 end

@@ -31,6 +31,9 @@ local Types = require("ModFrameworkTypes")
 function Engineering.LoadMenuSprites()
 	local modPath = Common.GetModPathByName("ModFramework")
 	Storage.SpritePartialMechButton = Common.AddSprite(modPath.."sprites\\PartialMech.png", 2, false, false, 0, 0)
+
+	--Custom reactors don't play nice with the reactor chains so we hide these.
+	Common.ReplaceSprite(asset_get_index("spr_reactor_chains"), modPath.."sprites\\BlankPixel.png", 1, false, false, 0, 0)
 end
 
 ---Give the option to start a partial construction of a mech, 
@@ -185,6 +188,50 @@ function Engineering.SetWeaponHoming(weapon)
 			component.WeaponData ~= nil) then
 			if (component.WeaponData.HomingPower ~= nil) then
 				weapon.homing_power = component.WeaponData.HomingPower
+			end
+			return
+		end
+	end
+end
+
+---Use in the draw_weapons function of obj_big_holder.lua
+---
+---Use in the draw_mechs function of obj_big_holder.lua
+---
+---Use in the battle_going_start function of obj_battle_map.lua
+---
+---Updates the given weapon with the modded aux buffs if applicable
+---@param weapon game_obj_big_holder_weapon the weapon to update
+function Engineering.SetWeaponAuxBuff(weapon)
+	for _, component in ipairs(Storage.ModdedComponentList) do
+		if (component.ResourceNumber == weapon.weapon_number and
+			component.ComponentType == Types.ComponentTypes.Weapon and
+			component.WeaponData ~= nil) then
+
+			local auxStats = Types.WeaponAuxStats.Base
+			local auxTypes = Types.WeaponAuxTypes
+			if weapon.special_buf_type == auxTypes.Base then
+				auxStats = Types.WeaponAuxStats.Base
+			elseif weapon.special_buf_type == auxTypes.Critical then
+				auxStats = Types.WeaponAuxStats.Critical
+			elseif weapon.special_buf_type == auxTypes.Shards then
+				auxStats = Types.WeaponAuxStats.Shards
+			elseif weapon.special_buf_type == auxTypes.Fire then
+				auxStats = Types.WeaponAuxStats.Fire
+			elseif weapon.special_buf_type == auxTypes.Slow then
+				auxStats = Types.WeaponAuxStats.Slow
+			elseif weapon.special_buf_type == auxTypes.Shots then
+				auxStats = Types.WeaponAuxStats.Shots
+			elseif weapon.special_buf_type == auxTypes.Rocket then
+				auxStats = Types.WeaponAuxStats.Rocket
+			elseif weapon.special_buf_type == auxTypes.Acceleration then
+				auxStats = Types.WeaponAuxStats.Acceleration
+			end
+			if (component.WeaponData.AdditionalProjectiles ~= nil) then
+				weapon.special_num_buf = auxStats.ProjectilesBuff * component.WeaponData.AdditionalProjectiles
+			end
+			if (component.WeaponData.ProjectileLifetime ~= nil) then
+				weapon.special_life_buf = auxStats.LifeBuff * component.WeaponData.ProjectileLifetime
 			end
 			return
 		end

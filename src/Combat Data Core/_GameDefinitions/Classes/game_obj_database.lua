@@ -5,8 +5,8 @@
 ---Or values could be missing from the definition.
 ---@class game_obj_database
 ---@field anim_exit number
----@field armor_rl_end_stat table
----@field armor_rl_middle_stat table
+---@field armor_rl_end_stat ds_map[]
+---@field armor_rl_middle_stat ds_map[]
 ---@field array_lua table
 ---@field atom_bomb_stat number
 ---@field beacon_lure_stat number
@@ -15,7 +15,7 @@
 ---@field buf_res_munilon number
 ---@field buf_res_skalaknit number
 ---@field cabin_research number
----@field cabin_stat table
+---@field cabin_stat ds_map[]
 ---@field city_parts_stat number
 ---@field content_cabins number
 ---@field content_injectors number
@@ -127,8 +127,8 @@
 ---@field in_resource_waste number
 ---@field ingame_month number
 ---@field ingame_year number
----@field injector_stat table
----@field kernel_stat table
+---@field injector_stat ds_map[]
+---@field kernel_stat ds_map[]
 ---@field last_music number
 ---@field m_exit boolean
 ---@field magnet_stat table
@@ -167,12 +167,12 @@
 ---@field mon_sep string
 ---@field month_name string
 ---@field motor_research number
----@field motor_stat table
+---@field motor_stat ds_map[]
 ---@field music_slowdown number
 ---@field news boolean
 ---@field next_battle_music boolean
 ---@field pilot_stat ds_map[]
----@field piston_stat table
+---@field piston_stat ds_map[]
 ---@field position_misc_x number
 ---@field position_misc_y number
 ---@field position_music_x number
@@ -184,14 +184,14 @@
 ---@field program_text_desc table
 ---@field program_text_name table
 ---@field programs_load table
----@field reactor_stat table
+---@field reactor_stat ds_map[]
 ---@field rep_armor string
 ---@field rep_coolent string
 ---@field rep_durability string
 ---@field rep_reload_time string
 ---@field rep_speed string
 ---@field s_radio_noise number
----@field safety_stat table
+---@field safety_stat ds_map[]
 ---@field scroll_misc number
 ---@field scroll_music number
 ---@field scroll_voices number

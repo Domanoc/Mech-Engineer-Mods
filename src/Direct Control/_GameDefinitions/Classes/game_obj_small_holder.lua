@@ -5,14 +5,14 @@
 ---Or values could be missing from the definition.
 ---@class game_obj_small_holder
 ---@field add_active_armor_faster boolean
----@field appear number
+---@field appear number A percentage 0.0 to 1.0 for the alfa layer where 0.0 if full transparent. 
 ---@field armor_layer table
 ---@field armor_layers number
 ---@field armor_type_mv_x number
 ---@field armor_type_mv_y number
 ---@field array_lua table
 ---@field aux_num number
----@field blink_module_type number
+---@field blink_module_type number When set to the same type as the holders type it will highlight the slot.
 ---@field change boolean
 ---@field change_img boolean
 ---@field circuits_current number
@@ -21,9 +21,10 @@
 ---@field cur_item_type number
 ---@field def_active_armor_scroll number
 ---@field dest boolean
----@field determ number
----@field electricity number
+---@field determ number The type of the mech module that this holder is for.
+---@field electricity number The energy draw for the module that this holder is for.
 ---@field first_create boolean
+---@field mass number The mass that the module weighs or a negative number for the added carry weight.
 ---@field new_item number
 ---@field new_item_type number
 ---@field overclock_img number

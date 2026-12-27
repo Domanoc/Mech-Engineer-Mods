@@ -1,0 +1,31 @@
+---@class ReactorCreationData Dataset for adding a new reactor to the obj database.
+---@field ReferenceName string The reference name of the reactor, used to find its references.
+---@field ComponentSize ComponentSize The size of the component when constructing it.
+---@field IsResearched boolean True if the component is researched from the start of the game, false otherwise.
+---@field CanBeConstructed boolean True if it can be constructed in the component shop, false otherwise.
+---@field GiveFreeItem boolean True if a free copy is created when triggered as an unlock, false otherwise.
+---@field PriceMetallite number The amount of metallite needed to produce this reactor.
+---@field PriceBjorn number The amount of bjorn needed to produce this reactor.
+---@field PriceMunilon number The amount of munilon needed to produce this reactor.
+---@field PriceSkalaknit number The amount of skalaknit needed to produce this reactor.
+---@field PriceStaff number The amount of staff needed to produce this reactor.
+---@field ProductionDays number The amount of days it takes to produce this reactor.
+---@field CoolantPower number The coolant power for this reactor.
+---@field MaxHeat number The maximum heat for this reactor.
+---@field WorkHeat number The work heat for this reactor.
+---@field EnergyOutput number The base energy output for this reactor.
+---@field Type ReactorType The type of reactor (1 = ICE, 2 = Fission, 3 = Fusion)
+---@field Weight number The weight of the reactor
+---@field SpritePathProduction string The filepath for the reactor's production sprite. Used on the production tab. (expected 28x29 pixels)
+---@field SpritePathOpen string The filepath for the reactor's open State. (expected 398x398 pixels)
+---@field SpritePathStartup string The filepath for the reactor's startup animation. (expected 398x398 pixels)
+---@field SpriteStartupFrames number The number of frames for the startup animation.
+---@field SpritePathRunning string The filepath for the reactor's running animation. (expected 398x398 pixels)
+---@field SpriteRunningFrames number The number of frames for the running animation.
+---@field SpritePathStop string The filepath for the reactor's stop animation. (expected 398x398 pixels)
+---@field SpriteStopFrames number The number of frames for the stop animation.
+
+---@class ReactorCell Dataset on what cells a mech has.
+---@field ModuleType ReactorModuleType Reactor module type.
+---@field X number The x coordinate for the cell, use the mod_mech_grid_help.png for help determining the location.
+---@field Y number The y coordinate for the cell, use the mod_mech_grid_help.png for help determining the location.
