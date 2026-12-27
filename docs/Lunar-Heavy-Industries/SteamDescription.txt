@@ -1,0 +1,29 @@
+[h2]Description[/h2]
+This mod aims to add several mech modules that should be inline with normal progression. All the new modules are unlocked by the base research tree.
+
+[h2]ModFramework[/h2]
+To use this mod the "ModFramework" is required. Please ensure the first mod in the load order is the "ModFramework". If you want to continue playing with the non framework version you can download version 1.8 from [url=https://github.com/Domanoc/Mech-Engineer-Mods]github[/url]
+
+[h2]Motors[/h2]
+Adds 6 new motors as a variant on the existing tech. tries to offer alternatives by trading stats like weight, power and speed.
+
+[h2]Cabins[/h2]
+Adds 6 new cabins as a variant on the existing tech. tries to offer alternatives by trading stats like weight, control and safety.
+
+[h2]weapons[/h2]
+Adds 2 new weapons that offer an new twist on vanilla weapons:
+
+[h3]Calliope Missile Pod[/h3]
+Allows the simultaneous launch of missiles. without using the weapons aux slot. 
+
+[h3]SG-524 Kriegsman[/h3]
+An oversized shotgun for mech combat. That shoots multiple bullets without using the weapons aux slot. 
+
+[h2]Compatibility[/h2]
+Is compatible with all ModFramework mods.
+
+[h2]Localization[/h2]
+This mod offers localization support made with machine translations.
+
+[h2]Change Log[/h2]
+For the change logs visit the [url=https://github.com/Domanoc/Mech-Engineer-Mods]github page[/url]
