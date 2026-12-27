@@ -2,7 +2,7 @@
 This mod aims to add several mech modules that should be inline with normal progression. All the new modules are unlocked by the base research tree.
 
 [h2]ModFramework[/h2]
-To use this mod the "ModFramework" is required. Please ensure the first mod in the load order is the "ModFramework". If you want to continue playing with the non framework version you can download version 1.8 from [url=https://github.com/Domanoc/Mech-Engineer-Mods]github[/url]
+To use this mod the "ModFramework" is required. Please ensure the first mod in the load order is the "ModFramework".
 
 [h2]Motors[/h2]
 Adds 6 new motors as a variant on the existing tech. tries to offer alternatives by trading stats like weight, power and speed.
