@@ -138,14 +138,6 @@ Types.WeaponAuxTypes = WeaponAuxTypes
 
 ---Weapon aux type stats
 ---@class WeaponAuxStat
----@field Base WeaponSpecialStat
----@field Critical WeaponSpecialStat
----@field Shards WeaponSpecialStat
----@field Fire WeaponSpecialStat
----@field Slow WeaponSpecialStat
----@field Shots WeaponSpecialStat
----@field Rocket WeaponSpecialStat
----@field Acceleration WeaponSpecialStat
 local WeaponAuxStats = {
 	Base = { AccuracyBuff = 1, DamageBuff = 1, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 1, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 1, WeightBuff = 1},
 	Critical = { AccuracyBuff = 1, DamageBuff = 2, EnergyBuff = 1, FireRateBuff = 1, LifeBuff = 1, PenetrationBuff = 0.5, ProjectilesBuff = 1, SlowBuff = 0.11, SpecialBuff = 1, WeightBuff = 1.1},
